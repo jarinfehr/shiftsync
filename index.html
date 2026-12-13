@@ -21,7 +21,7 @@
     OneSignalDeferred.push(async function(OneSignal) {
       try {
         await OneSignal.init({
-          appId: "647b4db1-de74-4b17-bd30-bf7ee596b4c5",
+          appId: "d88edf72-4e65-4332-bdbe-fc5239ffd65b",
           serviceWorkerPath: "OneSignalSDKWorker.js",
           serviceWorkerParam: { scope: "/shiftsync/" },
         });
@@ -1064,7 +1064,7 @@ class Component extends DCLogic {
     this.setState({ seenVersion: APP_VERSION });
   };
 
-  NOTIFY_RELAY_URL = 'https://shift-sync-notify.accounts-558.workers.dev/';
+  NOTIFY_RELAY_URL = 'https://shift-sync-notify.jarin-trent.workers.dev/';
 
   promptNotify = (title, body) => this.setState({ showNotifyPrompt: true, notifyTitle: title, notifyBody: body, notifySendError: '' });
   closeNotifyPrompt = () => this.setState({ showNotifyPrompt: false });
