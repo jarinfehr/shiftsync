@@ -17,6 +17,8 @@
   </style>
   <script defer src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" onerror="window.__oneSignalInitError = 'The notification script was blocked (likely by an ad blocker, privacy extension, or Brave Shields). Try disabling it for this site and reload.'; window.dispatchEvent(new Event('onesignal-error'));"></script>
   <script>
+    // The page framework can run this block twice; only start OneSignal once.
+    if (!window.__oneSignalBooted) { window.__oneSignalBooted = true;
     window.OneSignalDeferred = window.OneSignalDeferred || [];
     OneSignalDeferred.push(async function(OneSignal) {
       try {
@@ -39,6 +41,7 @@
         window.dispatchEvent(new Event('onesignal-error'));
       }
     }, 6000);
+    }
   </script>
 </helmet>
 
